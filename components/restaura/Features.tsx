@@ -1,9 +1,9 @@
 import Image from "next/image";
 
 const features = [
-  { title: "Delicious Food", icon: "/images/icon-food.png" },
-  { title: "Professional Service", icon: "/images/icon-service.png" },
-  { title: "Excellent Menu", icon: "/images/icon-menu.png" },
+  { title: "Delicious Food", icon: "/images/icon-food.svg" },
+  { title: "Professional Service", icon: "/images/icon-service.svg" },
+  { title: "Excellent Menu", icon: "/images/icon-menu.svg" },
 ];
 
 export default function Features() {

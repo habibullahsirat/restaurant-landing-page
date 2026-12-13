@@ -6,7 +6,7 @@ export default function History() {
     <section className="relative min-h-[560px] overflow-hidden bg-[#f4f4f4] lg:h-[650px]">
       {/* Spice image (right) */}
       <div className="absolute inset-y-0 right-3 hidden w-[58%] sm:right-[30px] md:block lg:w-[52%]">
-        <Image src="/images/history.jpg" alt="Spices" fill sizes="52vw" className="object-cover object-left" />
+        <Image src="/images/history.svg" alt="Spices" fill sizes="52vw" className="object-cover object-left" />
         <div className="absolute inset-0 bg-gradient-to-r from-[#f4f4f4] via-[#f4f4f4]/70 to-transparent" />
       </div>
 

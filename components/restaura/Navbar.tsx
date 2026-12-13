@@ -15,7 +15,7 @@ export default function Navbar() {
           className="absolute left-4 top-0 flex h-[110px] w-[104px] flex-col items-center justify-center bg-white shadow-sm sm:left-10 lg:left-[20%] lg:h-[200px] lg:w-[206px]"
         >
           <div className="relative h-[52px] w-[52px] lg:h-[100px] lg:w-[100px]">
-            <Image src="/images/logo-mark.png" alt="Restaura" fill className="object-contain" sizes="100px" />
+            <Image src="/images/logo-mark.svg" alt="Restaura" fill className="object-contain" sizes="100px" />
           </div>
           <span className={`${fHead} mt-1 text-[16px] font-bold text-[#222] lg:text-[28px]`}>
             resta<span className="text-[#c9993a]">u</span>ra

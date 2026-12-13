@@ -24,7 +24,7 @@ const social = [
 export default function Footer() {
   return (
     <footer className="relative overflow-hidden bg-[#3b3c3f] text-[#9a9a9a]">
-      <Image src="/images/footer-bg.jpg" alt="" fill sizes="100vw" className="object-cover opacity-10" />
+      <Image src="/images/footer-bg.svg" alt="" fill sizes="100vw" className="object-cover opacity-10" />
 
       <div className="relative mx-auto max-w-[1200px] px-6 pb-8 pt-16">
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1fr_1.3fr]">

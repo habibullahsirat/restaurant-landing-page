@@ -10,13 +10,13 @@ const tabs = ["Special", "Breakfast", "Lunch", "Dinner", "Drinks"];
 type Tile = { name: string; type: string; image: string; area: string };
 
 const tiles: Tile[] = [
-  { name: "PIZZA", type: "Italian Food", image: "/images/menu-pizza.jpg", area: "lg:col-start-1 lg:row-start-1" },
-  { name: "STACK", type: "American Food", image: "/images/menu-stack.jpg", area: "lg:col-start-1 lg:row-start-2 lg:row-span-2" },
-  { name: "SOUP", type: "Italian Food", image: "/images/menu-soup.jpg", area: "lg:col-start-2 lg:row-start-1" },
-  { name: "BURGER", type: "American Food", image: "/images/menu-burger.jpg", area: "lg:col-start-2 lg:row-start-2" },
-  { name: "SUBWAY", type: "American Food", image: "/images/menu-subway.jpg", area: "lg:col-start-2 lg:row-start-3" },
-  { name: "KABAB", type: "American Food", image: "/images/menu-kabab.jpg", area: "lg:col-start-3 lg:row-start-1 lg:row-span-2" },
-  { name: "PIZZA", type: "American Food", image: "/images/menu-pizza-2.jpg", area: "lg:col-start-3 lg:row-start-3" },
+  { name: "PIZZA", type: "Italian Food", image: "/images/menu-pizza.svg", area: "lg:col-start-1 lg:row-start-1" },
+  { name: "STACK", type: "American Food", image: "/images/menu-stack.svg", area: "lg:col-start-1 lg:row-start-2 lg:row-span-2" },
+  { name: "SOUP", type: "Italian Food", image: "/images/menu-soup.svg", area: "lg:col-start-2 lg:row-start-1" },
+  { name: "BURGER", type: "American Food", image: "/images/menu-burger.svg", area: "lg:col-start-2 lg:row-start-2" },
+  { name: "SUBWAY", type: "American Food", image: "/images/menu-subway.svg", area: "lg:col-start-2 lg:row-start-3" },
+  { name: "KABAB", type: "American Food", image: "/images/menu-kabab.svg", area: "lg:col-start-3 lg:row-start-1 lg:row-span-2" },
+  { name: "PIZZA", type: "American Food", image: "/images/menu-pizza-2.svg", area: "lg:col-start-3 lg:row-start-3" },
 ];
 
 export default function OurMenu() {

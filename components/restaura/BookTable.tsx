@@ -26,7 +26,7 @@ export default function BookTable() {
     <section id="book" className="relative overflow-hidden bg-white py-16 lg:py-[110px]">
       {/* Illustration (top right) */}
       <div className="pointer-events-none absolute right-0 top-0 hidden h-[250px] w-[420px] md:block lg:w-[500px]">
-        <Image src="/images/book-illustration.png" alt="" fill sizes="500px" className="object-contain object-right-top" />
+        <Image src="/images/book-illustration.svg" alt="" fill sizes="500px" className="object-contain object-right-top" />
       </div>
 
       <div className="relative mx-auto max-w-[850px] px-6">

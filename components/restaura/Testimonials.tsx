@@ -6,7 +6,7 @@ import { fHead, GOLD } from "../../fonts";
 export default function Testimonials() {
   return (
     <section className="relative overflow-hidden bg-white py-16 lg:pb-[100px] lg:pt-[90px]">
-      <Image src="/images/testimonial-bg.jpg" alt="" fill sizes="100vw" className="object-cover opacity-10" />
+      <Image src="/images/testimonial-bg.svg" alt="" fill sizes="100vw" className="object-cover opacity-10" />
 
       <div className="relative mx-auto max-w-[900px] px-6 text-center">
         <SectionHeading title="What Clients Say" subtitle="Latest News Updates You Dont Miss Out!" />
@@ -21,7 +21,7 @@ export default function Testimonials() {
         </p>
 
         <div className="relative mx-auto mt-8 h-[90px] w-[90px] overflow-hidden rounded-full border-4 border-white shadow">
-          <Image src="/images/avatar.jpg" alt="Jonathon Doe" fill sizes="90px" className="object-cover" />
+          <Image src="/images/avatar.svg" alt="Jonathon Doe" fill sizes="90px" className="object-cover" />
         </div>
         <h5 className="mt-3 text-[9px] font-bold uppercase tracking-wide text-[#222]">Jonathon Doe</h5>
         <div className="mt-2 flex justify-center gap-0.5">
