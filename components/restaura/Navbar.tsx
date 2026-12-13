@@ -1,6 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
-import { Search, ShoppingCart } from "lucide-react";
+import { Search, ShoppingCart, UtensilsCrossed } from "lucide-react";
 import { fHead } from "../../fonts";
 
 const links = ["Home", "Menu", "Special", "Blog", "Pages", "Contact"];
@@ -14,8 +13,9 @@ export default function Navbar() {
           href="/"
           className="absolute left-4 top-0 flex h-[110px] w-[104px] flex-col items-center justify-center bg-white shadow-sm sm:left-10 lg:left-[20%] lg:h-[200px] lg:w-[206px]"
         >
-          <div className="relative h-[52px] w-[52px] lg:h-[100px] lg:w-[100px]">
-            <Image src="/images/logo-mark.svg" alt="Restaura" fill className="object-contain" sizes="100px" />
+          <div className="flex h-[52px] w-[52px] items-center justify-center rounded-full border-2 border-[#c9993a] text-[#c9993a] lg:h-[100px] lg:w-[100px]">
+            <UtensilsCrossed size={34} strokeWidth={1.5} className="lg:hidden" />
+            <UtensilsCrossed size={58} strokeWidth={1.5} className="hidden lg:block" />
           </div>
           <span className={`${fHead} mt-1 text-[16px] font-bold text-[#222] lg:text-[28px]`}>
             resta<span className="text-[#c9993a]">u</span>ra

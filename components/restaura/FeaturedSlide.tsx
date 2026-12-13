@@ -9,19 +9,19 @@ const slides = [
   {
     title: "Italian Burger",
     offer: "BUY 1 GET 1 OFFER",
-    image: "/images/slide-1.svg",
+    image: "/images/slide-1.jpg",
     points: ["Offer for 2 days", "Only Buy One Get One Offer", "Buy One Get One Offer Ends 2 days"],
   },
   {
     title: "Spicy Soup",
     offer: "BUY 1 GET 1 OFFER",
-    image: "/images/slide-1.svg",
+    image: "/images/menu-soup.jpg",
     points: ["Offer for 3 days", "Only Buy One Get One Offer", "Buy One Get One Offer Ends 3 days"],
   },
   {
     title: "Grilled Kabab",
     offer: "BUY 1 GET 1 OFFER",
-    image: "/images/slide-1.svg",
+    image: "/images/menu-kabab.jpg",
     points: ["Offer for 5 days", "Only Buy One Get One Offer", "Buy One Get One Offer Ends 5 days"],
   },
 ];

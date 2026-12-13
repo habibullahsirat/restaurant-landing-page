@@ -1,9 +1,9 @@
-import Image from "next/image";
+import { BadgeCheck, ChefHat, UtensilsCrossed } from "lucide-react";
 
 const features = [
-  { title: "Delicious Food", icon: "/images/icon-food.svg" },
-  { title: "Professional Service", icon: "/images/icon-service.svg" },
-  { title: "Excellent Menu", icon: "/images/icon-menu.svg" },
+  { title: "Delicious Food", icon: ChefHat },
+  { title: "Professional Service", icon: BadgeCheck },
+  { title: "Excellent Menu", icon: UtensilsCrossed },
 ];
 
 export default function Features() {
@@ -12,8 +12,8 @@ export default function Features() {
       <div className="mx-auto grid max-w-[1200px] grid-cols-1 gap-14 px-6 text-center md:grid-cols-3 md:gap-0">
         {features.map((f) => (
           <div key={f.title} className="flex flex-col items-center">
-            <div className="relative h-[60px] w-[60px]">
-              <Image src={f.icon} alt={f.title} fill sizes="60px" className="object-contain" />
+            <div className="flex h-[60px] w-[60px] items-center justify-center text-[#c9993a]">
+              <f.icon size={42} strokeWidth={1.5} aria-hidden="true" />
             </div>
             <h4 className="mt-5 text-[11px] font-bold uppercase tracking-[0.05em] text-[#222]">{f.title}</h4>
             <p className="mt-2 max-w-[190px] text-[10px] leading-[1.8] text-[#999]">

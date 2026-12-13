@@ -6,7 +6,7 @@ export default function Hero() {
     <section className="px-3 pt-3 sm:px-[30px] sm:pt-[30px]">
       <div className="relative h-[520px] w-full overflow-hidden sm:h-[640px] lg:h-[840px]">
         <Image
-          src="/images/hero.svg"
+          src="/images/hero.jpg"
           alt="Spicy specialty foods"
           fill
           priority
