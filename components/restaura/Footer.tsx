@@ -30,7 +30,7 @@ export default function Footer() {
         <div className="grid grid-cols-1 gap-10 min-[481px]:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1fr_1.3fr]">
           {/* Brand */}
           <div>
-            <Image src="/images/logo-footer.png" alt="Restaura" width={170} height={90} className="mb-4 h-auto w-[150px]" />
+            <Image src="/images/logo-footer.png" alt="Restaura" width={170} height={90} className="mx-auto mb-4 h-auto w-[150px]" />
             <ul className="mt-5 space-y-3 text-[13px] leading-[1.7] lg:text-[16px]">
               <li className="flex justify-center gap-2">
                 <MapPin size={10} className="mt-0.5 shrink-0" />
@@ -82,10 +82,10 @@ export default function Footer() {
             <input
               type="email"
               placeholder="Ex: thomsun@gmail.com"
-              className="mt-4 h-[40px] w-full max-w-[300px] bg-white px-3 text-[13px] text-[#555] outline-none placeholder:text-[#b5b5b5] lg:text-[16px]"
+              className="mx-auto mt-4 block h-[40px] w-full max-w-[300px] bg-white px-3 text-[13px] text-[#555] outline-none placeholder:text-[#b5b5b5] lg:text-[16px]"
             />
             <button
-              className="mt-3 block h-[48px] w-[150px] border text-[14px] font-bold uppercase tracking-[0.12em] transition hover:bg-[#c9993a] hover:text-white"
+              className="mx-auto mt-3 block h-[48px] w-[150px] border text-[14px] font-bold uppercase tracking-[0.12em] transition hover:bg-[#c9993a] hover:text-white"
               style={{ borderColor: GOLD, color: GOLD }}
             >
               Subscribe
@@ -93,7 +93,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col items-center justify-between gap-4 text-[12px] sm:flex-row">
+        <div className="mt-14 flex flex-col items-center justify-between gap-4 text-[12px] md:flex-row">
           <p>
             © 2017 Restaura Is powered by <span style={{ color: GOLD }}>Themearth</span>. The property of their owners
           </p>
