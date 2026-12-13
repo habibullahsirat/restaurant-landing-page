@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { fHead, GOLD } from "./fonts";
+import { fHead, GOLD } from "../../fonts";
 
 export default function Hero() {
   return (

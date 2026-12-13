@@ -1,5 +1,5 @@
 import { Play } from "lucide-react";
-import { fHead, GOLD } from "./fonts";
+import { fHead, GOLD } from "../../fonts";
 
 export default function PromoVideo() {
   return (

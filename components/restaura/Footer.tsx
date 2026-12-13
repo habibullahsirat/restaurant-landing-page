@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { MapPin, Phone, Mail } from "lucide-react";
-import { fHead, GOLD } from "./fonts";
+import { fHead, GOLD } from "../../fonts";
 
 const hours = [
   ["Saturday - Sunday", "10:00 Am - 11:00 PM"],

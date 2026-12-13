@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Search, ShoppingCart } from "lucide-react";
-import { fHead } from "./fonts";
+import { fHead } from "../../fonts";
 
 const links = ["Home", "Menu", "Special", "Blog", "Pages", "Contact"];
 

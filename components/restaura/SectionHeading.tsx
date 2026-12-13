@@ -1,4 +1,4 @@
-import { fHead } from "./fonts";
+import { fHead } from "../../fonts";
 
 type Props = { title: string; subtitle: string; light?: boolean };
 

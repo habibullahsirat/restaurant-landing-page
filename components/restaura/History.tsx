@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { fHead } from "./fonts";
+import { fHead } from "../../fonts";
 
 export default function History() {
   return (

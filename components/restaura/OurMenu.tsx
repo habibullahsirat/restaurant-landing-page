@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import SectionHeading from "./SectionHeading";
-import { fSans, GOLD } from "./fonts";
+import { fSans, GOLD } from "../../fonts";
 
 const tabs = ["Special", "Breakfast", "Lunch", "Dinner", "Drinks"];
 

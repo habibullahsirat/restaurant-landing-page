@@ -1,4 +1,4 @@
-import { fHead, GOLD } from "./fonts";
+import { fHead, GOLD } from "../../fonts";
 
 const posts = [
   { month: "AUG", day: "17", title: "Brace for the oil, food and financial Crash of 2018" },

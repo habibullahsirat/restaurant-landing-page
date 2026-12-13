@@ -4,7 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import { CalendarDays } from "lucide-react";
 import SectionHeading from "./SectionHeading";
-import { GOLD } from "./fonts";
+import { GOLD } from "../../fonts";
 
 const field =
   "h-[48px] w-full border border-[#e3e3e3] bg-white px-4 text-[10px] text-[#555] outline-none transition placeholder:text-[#b5b5b5] focus:border-[#c9993a]";

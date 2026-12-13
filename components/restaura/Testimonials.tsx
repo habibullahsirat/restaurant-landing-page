@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { Star } from "lucide-react";
 import SectionHeading from "./SectionHeading";
-import { fHead, GOLD } from "./fonts";
+import { fHead, GOLD } from "../../fonts";
 
 export default function Testimonials() {
   return (
