@@ -6,7 +6,7 @@ import SectionHeading from "./SectionHeading";
 import { GOLD } from "../../fonts";
 
 const field =
-  "h-[56px] w-full border border-[#e3e3e3] bg-white px-4 text-[14px] text-[#555] outline-none transition placeholder:text-[#b5b5b5] focus:border-[#c9993a]";
+  "h-[40px] w-full border border-[#e3e3e3] bg-white px-4 text-[14px] text-[#555] outline-none transition placeholder:text-[#b5b5b5] focus:border-[#c9993a]";
 
 type Form = { name: string; email: string; phone: string; guests: string; date: string; time: string };
 
@@ -22,15 +22,10 @@ export default function BookTable() {
   };
 
   return (
-    <section
-      id="book"
-      className="relative overflow-hidden bg-white bg-[right_top] bg-no-repeat py-16 lg:py-[110px]"
-      style={{ backgroundImage: "url('/images/reservation-top.png')" }}
-    >
-      <div
-        className="relative mx-auto max-w-[1200px] bg-[left_bottom] bg-no-repeat px-6 py-6"
-        style={{ backgroundImage: "url('/images/reservation-bottom.png')" }}
-      >
+    <section id="book" className="relative overflow-hidden bg-white py-16 lg:py-[110px]">
+      <div aria-hidden="true" className="pointer-events-none absolute right-0 top-0 hidden h-[300px] w-full bg-right-top bg-no-repeat md:block" style={{ backgroundImage: "url('/images/reservation-top.png')" }} />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 hidden bg-left-bottom bg-no-repeat md:block" style={{ backgroundImage: "url('/images/reservation-bottom.png')" }} />
+      <div className="relative mx-auto max-w-[1200px] px-[15px] py-6">
         <SectionHeading title="Book A Table" subtitle="Some Trendy And Popular Courses Offerd" />
 
         <p className="mt-12 text-center text-[14px] uppercase tracking-[0.05em] text-[#555]">
@@ -38,7 +33,7 @@ export default function BookTable() {
         </p>
 
         <form onSubmit={onSubmit} className="mt-6">
-          <div className="grid grid-cols-1 gap-x-1 gap-y-3 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-x-1 gap-y-3 min-[768px]:grid-cols-2">
             <input className={field} name="name" placeholder="Enter Your Name" value={form.name} onChange={onChange} />
             <input className={field} type="email" name="email" placeholder="Email Address" value={form.email} onChange={onChange} />
             <input className={field} name="phone" placeholder="Telephone Number" value={form.phone} onChange={onChange} />
@@ -68,7 +63,7 @@ export default function BookTable() {
           <div className="mt-10 flex justify-center">
             <button
               type="submit"
-              className="h-[56px] w-[200px] border text-[14px] font-bold uppercase tracking-[0.15em] transition hover:bg-[#c9993a] hover:text-white"
+              className="h-[40px] w-[180px] border text-[12px] font-bold uppercase tracking-[0.15em] transition hover:bg-[#c9993a] hover:text-white md:h-[52px] md:w-[200px] md:text-[14px]"
               style={{ borderColor: GOLD, color: GOLD }}
             >
               Submit

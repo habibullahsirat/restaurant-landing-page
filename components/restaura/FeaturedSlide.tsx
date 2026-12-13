@@ -32,23 +32,23 @@ export default function FeaturedSlide() {
 
   return (
     <section className="relative bg-[#f4f4f4] pb-16">
-      <div className="relative mx-auto max-w-[1920px] px-3 sm:px-[30px]">
-        <div className="relative lg:h-[490px]">
+      <div className="relative mx-auto max-w-[1140px] px-[4%] min-[481px]:px-[8%] min-[992px]:px-0">
+        <div className="relative min-[992px]:h-[490px]">
           {/* Image */}
-          <div className="relative h-[300px] w-full lg:absolute lg:left-[calc(20%-30px)] lg:top-0 lg:h-[490px] lg:w-[750px]">
+          <div className="relative aspect-[780/508] w-full min-[992px]:absolute min-[992px]:left-0 min-[992px]:top-0 min-[992px]:h-[490px] min-[992px]:w-[750px]">
             <Image src={s.image} alt={s.title} fill sizes="(min-width:1024px) 750px, 100vw" className="object-cover" />
           </div>
 
           {/* Card */}
-          <div className="relative bg-white px-8 py-10 lg:absolute lg:right-0 lg:top-0 lg:flex lg:h-[420px] lg:w-[930px] lg:items-center lg:pl-[300px] lg:pr-16">
+          <div className="relative bg-white px-7 py-4 min-[992px]:absolute min-[992px]:right-0 min-[992px]:top-0 min-[992px]:flex min-[992px]:h-[420px] min-[992px]:w-1/2 min-[992px]:items-center min-[992px]:px-12">
             <div>
-              <h3 className={`${fHead} text-[26px] font-bold text-[#222] lg:text-[32px]`}>{s.title}</h3>
+              <h3 className={`${fHead} text-[22px] font-bold text-[#222] min-[992px]:text-[26px]`}>{s.title}</h3>
               <p className="mt-3 text-[15px] tracking-wide" style={{ color: GOLD }}>
                 {s.offer}
               </p>
               <ul className="mt-5 space-y-2">
                 {s.points.map((p) => (
-                  <li key={p} className="flex items-center gap-2 text-[11px] text-[#666]">
+                  <li key={p} className="flex items-center gap-2 text-[13px] text-[#666] lg:text-[16px]">
                     <Check size={12} className="text-[#6bbf4b]" strokeWidth={3} />
                     {p}
                   </li>
@@ -56,7 +56,7 @@ export default function FeaturedSlide() {
               </ul>
               <a
                 href="#"
-                className="mt-7 inline-block border border-[#ccc] px-6 py-2.5 text-[9px] font-bold uppercase tracking-[0.15em] text-[#222] transition hover:border-[#c9993a] hover:text-[#c9993a]"
+                className="mt-7 inline-block border border-[#ccc] px-6 py-2.5 text-[12px] font-bold uppercase tracking-[0.15em] text-[#222] transition hover:border-[#c9993a] hover:text-[#c9993a] lg:text-[14px]"
               >
                 Read More
               </a>

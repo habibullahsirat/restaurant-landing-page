@@ -24,9 +24,7 @@ export default function Navbar() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 h-20 transition-colors duration-300 ${
-        scrolled ? "bg-[#25282a]" : "bg-[#f1f1f1]"
-      }`}
+      className={`left-0 top-0 z-50 h-20 w-full transition-colors duration-300 ${scrolled ? "fixed bg-[#25282a]" : "relative bg-[#f1f1f1] max-md:bg-[#282b2e]"}`}
     >
       <div className="relative mx-auto h-full max-w-[1132px] px-4 xl:px-0">
         <Link
@@ -34,7 +32,7 @@ export default function Navbar() {
           aria-label="Restaura home"
           className={`absolute left-4 top-0 z-10 flex items-center justify-center bg-white transition-all duration-300 xl:left-0 ${
             scrolled ? "h-20 w-[130px]" : "h-[136px] w-[226px]"
-          }`}
+          } max-md:left-0 max-md:h-20 max-md:w-[100px] md:max-lg:h-20 md:max-lg:w-[100px]`}
         >
           <Image
             src="/images/logo-squre2.png"
@@ -42,17 +40,17 @@ export default function Navbar() {
             width={226}
             height={238}
             priority
-            className={`absolute top-0 h-auto transition-all duration-300 ${scrolled ? "w-[100px] p-2" : "w-[226px] px-12 pt-3"}`}
+            className={`absolute top-0 h-auto transition-all duration-300 max-md:left-0 max-md:w-[80px] max-md:p-4 md:max-lg:left-0 md:max-lg:w-[100px] md:max-lg:p-4 ${scrolled ? "w-[100px] p-2" : "w-[226px] px-12 pt-3"}`}
           />
         </Link>
 
-        <nav className="flex h-full items-center justify-end gap-3 sm:gap-5 lg:gap-[22px] xl:gap-[25px]">
+        <nav className="flex h-full items-center justify-end gap-3 sm:gap-5 lg:gap-[22px] xl:gap-[25px] max-md:hidden">
           <div className="hidden items-center gap-5 md:flex lg:gap-[25px]">
             {links.map((label, index) => (
               <div key={label} className="group relative">
                 <Link
                   href={label === "Home" ? "/" : label === "About" ? "#about" : label === "Menu" ? "#menu" : label === "News" ? "#news" : "#"}
-                  className={`flex items-center gap-1 whitespace-nowrap ${fHead} text-[14px] font-bold uppercase leading-none transition-colors lg:text-[16px] ${
+                  className={`flex items-center gap-1 whitespace-nowrap ${fHead} text-[14px] font-bold uppercase leading-none transition-colors md:max-lg:text-[12px] lg:text-[16px] ${
                     scrolled ? "text-[#ddd] hover:text-white" : "text-[#363638] hover:text-[#a66b0d]"
                   }`}
                 >
@@ -74,7 +72,7 @@ export default function Navbar() {
 
           <Link
             href="#book"
-            className={`hidden h-[44px] items-center justify-center border px-6 ${fHead} text-[14px] font-bold uppercase tracking-[0.04em] transition-colors sm:flex lg:w-[178px] ${
+            className={`hidden h-[44px] items-center justify-center border px-6 ${fHead} text-[14px] font-bold uppercase tracking-[0.04em] transition-colors md:flex lg:w-[178px] ${
               scrolled
                 ? "border-[#bd8b2d] text-[#ddd] hover:bg-[#bd8b2d] hover:text-white"
                 : "border-[#bd8b2d] text-[#555] hover:bg-[#bd8b2d] hover:text-white"
@@ -83,7 +81,7 @@ export default function Navbar() {
             Reservation
           </Link>
 
-          <button aria-label="Search" onClick={() => setSearchOpen((open) => !open)} className={scrolled ? "text-white" : "text-[#20272d]"}>
+          <button aria-label="Search" onClick={() => setSearchOpen((open) => !open)} className={`${scrolled ? "text-white" : "text-[#20272d]"} max-md:text-white`}>
             <Search size={25} strokeWidth={3} />
           </button>
           {searchOpen && (
@@ -99,13 +97,13 @@ export default function Navbar() {
             </span>
           </button>
         </nav>
-        <button aria-label="Toggle menu" onClick={() => setMobileOpen((open) => !open)} className={`absolute left-[145px] top-1/2 -translate-y-1/2 text-[#282b2e] md:hidden ${scrolled ? "text-white" : ""}`}>
+        <button aria-label="Toggle menu" onClick={() => setMobileOpen((open) => !open)} className="absolute right-4 top-1/2 -translate-y-1/2 text-white md:hidden">
           {mobileOpen ? <X size={22} /> : <MenuIcon size={22} />}
         </button>
         {mobileOpen && (
-          <div className="absolute left-0 right-0 top-20 z-20 bg-white px-6 py-3 shadow-lg md:hidden">
+          <div className="absolute left-0 right-0 top-20 z-20 bg-[#282b2e] px-6 py-3 shadow-lg md:hidden">
             {["Home", "About", "Menu", "Speacial", "News", "Reservation"].map((item) => (
-              <Link key={item} href={item === "Home" ? "/" : item === "About" ? "#about" : item === "Menu" ? "#menu" : item === "News" ? "#news" : "#book"} onClick={() => setMobileOpen(false)} className="block border-b border-[#eee] py-3 text-sm font-bold uppercase text-[#282b2e]">{item}</Link>
+              <Link key={item} href={item === "Home" ? "/" : item === "About" ? "#about" : item === "Menu" ? "#menu" : item === "News" ? "#news" : "#book"} onClick={() => setMobileOpen(false)} className="block border-b border-white/10 py-3 text-sm font-bold uppercase text-white">{item}</Link>
             ))}
           </div>
         )}

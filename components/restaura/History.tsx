@@ -3,9 +3,9 @@ import { fHead } from "../../fonts";
 export default function History() {
   return (
     <section id="about" className="relative min-h-[560px] overflow-hidden bg-cover bg-top bg-no-repeat lg:min-h-[720px]" style={{ backgroundImage: "url('/images/about-bg.jpg')" }}>
-      <div className="relative z-10 flex h-full items-center px-6 py-20 sm:px-16 lg:py-[150px] lg:pl-[7%]">
+      <div className="relative z-10 flex h-full items-center px-4 py-16 md:px-10 lg:py-[150px] lg:pl-[7%]">
         <div className="max-w-[560px] text-center">
-          <h2 className={`${fHead} text-[30px] font-bold text-[#222] lg:text-[42px]`}>Restaurant History</h2>
+          <h2 className={`${fHead} text-[34px] font-bold text-[#222] md:text-[36px] min-[992px]:text-[42px]`}>Restaurant History</h2>
 
           <p className="relative mx-auto mt-14 max-w-[480px] text-[16px] leading-[1.9] text-[#444]">
             <span className={`${fHead} absolute -left-8 -top-2 text-[40px] leading-none text-[#c9993a]/50`}>“</span>

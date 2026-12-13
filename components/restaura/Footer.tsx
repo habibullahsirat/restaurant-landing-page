@@ -26,12 +26,12 @@ export default function Footer() {
     <footer className="relative overflow-hidden bg-[#282b2e] text-center text-[#9a9a9a]">
       <Image src="/images/footer-bg.jpg" alt="" fill sizes="100vw" className="object-cover opacity-10" />
 
-      <div className="relative mx-auto max-w-[1200px] px-6 pb-8 pt-16">
-        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1fr_1.3fr]">
+      <div className="relative mx-auto max-w-[1200px] px-4 pb-8 pt-16">
+        <div className="grid grid-cols-1 gap-10 min-[481px]:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1fr_1.3fr]">
           {/* Brand */}
           <div>
             <Image src="/images/logo-footer.png" alt="Restaura" width={170} height={90} className="mb-4 h-auto w-[150px]" />
-            <ul className="mt-5 space-y-3 text-[14px] leading-[1.7]">
+            <ul className="mt-5 space-y-3 text-[13px] leading-[1.7] lg:text-[16px]">
               <li className="flex justify-center gap-2">
                 <MapPin size={10} className="mt-0.5 shrink-0" />
                 51 Francis Street, Darlinghurst NSW 2010, United States
@@ -49,8 +49,8 @@ export default function Footer() {
 
           {/* Opening time */}
           <div>
-            <h6 className="text-[18px] font-bold uppercase tracking-[0.12em] text-white">Opening Time</h6>
-            <ul className="mt-5 space-y-3 text-[14px] leading-[1.6]">
+            <h6 className="text-[18px] font-bold uppercase tracking-[0.12em] text-white lg:text-[22px]">Opening Time</h6>
+            <ul className="mt-5 space-y-3 text-[13px] leading-[1.6] lg:text-[16px]">
               {hours.map(([d, t], i) => (
                 <li key={i}>
                   {d}
@@ -63,8 +63,8 @@ export default function Footer() {
 
           {/* The menu */}
           <div>
-            <h6 className="text-[18px] font-bold uppercase tracking-[0.12em] text-white">The Menu</h6>
-            <ul className="mt-5 space-y-2 text-[14px]">
+            <h6 className="text-[18px] font-bold uppercase tracking-[0.12em] text-white lg:text-[22px]">The Menu</h6>
+            <ul className="mt-5 space-y-2 text-[13px] lg:text-[16px]">
               {menu.map((m) => (
                 <li key={m}>
                   <a href="#" className="transition hover:text-[#c9993a]">
@@ -77,12 +77,12 @@ export default function Footer() {
 
           {/* Newsletter */}
           <div>
-            <h6 className="text-[18px] font-bold uppercase tracking-[0.12em] text-white">Newsletter</h6>
-            <p className="mt-5 text-[14px] leading-[1.7]">Don&apos;t miss any updates all the astonishing offers we bring for you.</p>
+            <h6 className="text-[18px] font-bold uppercase tracking-[0.12em] text-white lg:text-[22px]">Newsletter</h6>
+            <p className="mt-5 text-[13px] leading-[1.7] lg:text-[16px]">Don&apos;t miss any updates all the astonishing offers we bring for you.</p>
             <input
               type="email"
               placeholder="Ex: thomsun@gmail.com"
-              className="mt-4 h-[44px] w-full max-w-[300px] bg-white px-3 text-[14px] text-[#555] outline-none placeholder:text-[#b5b5b5]"
+              className="mt-4 h-[40px] w-full max-w-[300px] bg-white px-3 text-[13px] text-[#555] outline-none placeholder:text-[#b5b5b5] lg:text-[16px]"
             />
             <button
               className="mt-3 block h-[48px] w-[150px] border text-[14px] font-bold uppercase tracking-[0.12em] transition hover:bg-[#c9993a] hover:text-white"

@@ -7,23 +7,23 @@ import { fSans, GOLD } from "../../fonts";
 
 const tabs = ["Speacial", "Breakfast", "Lunch", "Dinner", "Drinks"];
 
-type Tile = { name: string; type: string; image: string; categories: number[] };
+type Tile = { name: string; type: string; image: string; categories: number[]; area: string; tall?: boolean };
 
 const tiles: Tile[] = [
-  { name: "Pizza", type: "Italian Food", image: "/images/menu/menu1.jpg", categories: [1] },
-  { name: "Soup", type: "Indian Food", image: "/images/menu/menu2.jpg", categories: [2] },
-  { name: "Kabab", type: "American Food", image: "/images/menu/menu3.jpg", categories: [4, 1] },
-  { name: "Stack", type: "American Food", image: "/images/menu/menu4.jpg", categories: [3] },
-  { name: "Burger", type: "American Food", image: "/images/menu/menu5.jpg", categories: [2, 1] },
-  { name: "Subway", type: "American Food", image: "/images/menu/menu6.jpg", categories: [4] },
-  { name: "Pizza", type: "American Food", image: "/images/menu/menu7.jpg", categories: [4, 3] },
+  { name: "Pizza", type: "Italian Food", image: "/images/menu/menu1.jpg", categories: [1], area: "min-[992px]:col-start-1 min-[992px]:row-start-1" },
+  { name: "Soup", type: "Indian Food", image: "/images/menu/menu2.jpg", categories: [2], area: "min-[992px]:col-start-2 min-[992px]:row-start-1" },
+  { name: "Kabab", type: "American Food", image: "/images/menu/menu3.jpg", categories: [4, 1], area: "min-[992px]:col-start-3 min-[992px]:row-start-1 min-[992px]:row-span-2", tall: true },
+  { name: "Stack", type: "American Food", image: "/images/menu/menu4.jpg", categories: [3], area: "min-[992px]:col-start-1 min-[992px]:row-start-2 min-[992px]:row-span-2", tall: true },
+  { name: "Burger", type: "American Food", image: "/images/menu/menu5.jpg", categories: [2, 1], area: "min-[992px]:col-start-2 min-[992px]:row-start-2" },
+  { name: "Subway", type: "American Food", image: "/images/menu/menu6.jpg", categories: [4], area: "min-[992px]:col-start-2 min-[992px]:row-start-3" },
+  { name: "Pizza", type: "American Food", image: "/images/menu/menu7.jpg", categories: [4, 3], area: "min-[992px]:col-start-3 min-[992px]:row-start-3" },
 ];
 
 export default function OurMenu() {
   const [active, setActive] = useState(0);
 
   return (
-    <section id="menu" className="bg-cover bg-center px-3 pb-3 pt-16 sm:px-[30px] sm:pb-[30px] lg:pt-[110px]" style={{ backgroundImage: "linear-gradient(#282b2ecc,#282b2ecc),url('/images/banner.jpg')" }}>
+    <section id="menu" className="bg-cover bg-center px-4 pb-4 pt-16 md:px-[30px] md:pb-[30px] lg:pt-[110px]" style={{ backgroundImage: "linear-gradient(#282b2ecc,#282b2ecc),url('/images/banner.jpg')" }}>
       <SectionHeading title="Offerd Menu" subtitle="Some Trendy And Popular Courses Offerd" light />
 
       {/* Tabs */}
@@ -53,12 +53,12 @@ export default function OurMenu() {
       </div>
 
       {/* Grid */}
-      <div className="mx-auto mt-6 grid max-w-[1140px] grid-cols-1 gap-0 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mx-auto mt-6 grid max-w-[1140px] grid-cols-1 min-[768px]:grid-cols-2 min-[992px]:grid-cols-3 min-[992px]:grid-rows-[repeat(3,auto)]">
         {tiles.filter((t) => active === 0 || t.categories.includes(active)).map((t, i) => (
           <a
             key={`${t.name}-${i}`}
             href="#"
-            className="group relative block h-[280px] overflow-hidden lg:h-[300px]"
+            className={`group relative block overflow-hidden ${t.tall ? "aspect-[1000/870]" : "aspect-[1000/435]"} ${active === 0 ? t.area : ""}`}
           >
             <Image
               src={t.image}
@@ -69,8 +69,8 @@ export default function OurMenu() {
             />
             <div className="absolute inset-0 bg-black/40" />
             <div className="absolute bottom-3 left-5">
-              <h3 className={`${fSans} text-[30px] font-light tracking-wide text-white lg:text-[42px]`}>{t.name}</h3>
-              <p className="mt-0.5 text-[12px] lg:text-[16px]" style={{ color: GOLD }}>
+              <h3 className={`${fSans} text-[22px] font-light tracking-wide text-white md:text-[26px] min-[992px]:text-[42px]`}>{t.name}</h3>
+              <p className="mt-0.5 text-[13px] min-[992px]:text-[16px]" style={{ color: GOLD }}>
                 {t.type}
               </p>
             </div>

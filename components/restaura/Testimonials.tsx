@@ -7,7 +7,7 @@ export default function Testimonials() {
   return (
     <section className="relative overflow-hidden bg-white bg-cover bg-center py-16 lg:pb-[100px] lg:pt-[90px]" style={{ backgroundImage: "linear-gradient(#ffffffed,#ffffffed),url('/images/testi-bg.jpg')" }}>
 
-      <div className="relative mx-auto max-w-[900px] px-6 text-center">
+      <div className="relative mx-auto max-w-[900px] px-[15px] text-center">
         <SectionHeading title="What Clients Say" subtitle="Latest News Updates You Dont Miss Out!" />
 
         <p className={`${fHead} mt-16 text-[20px] italic`} style={{ color: GOLD }}>
