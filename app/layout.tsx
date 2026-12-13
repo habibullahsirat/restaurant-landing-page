@@ -14,7 +14,7 @@ const notoSerif = Noto_Serif({
 });
 const raleway = Raleway({
   subsets: ["latin"],
-  weight: ["300", "400", "600"],
+  weight: ["300", "400", "500", "600", "700", "900"],
   variable: "--font-raleway",
 });
 
@@ -27,7 +27,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <body
-        className={`${playfair.variable} ${notoSerif.variable} ${raleway.variable} bg-[#f4f4f4] font-[family-name:var(--font-noto-serif)] text-[#555] antialiased`}
+        className={`${playfair.variable} ${notoSerif.variable} ${raleway.variable} bg-[#f1f1f1] font-[family-name:var(--font-raleway)] text-[#555] antialiased`}
       >
         {children}
       </body>

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { MapPin, Phone, Mail } from "lucide-react";
-import { fHead, GOLD } from "../../fonts";
+import { GOLD } from "../../fonts";
 
 const hours = [
   ["Saturday - Sunday", "10:00 Am - 11:00 PM"],
@@ -23,26 +23,24 @@ const social = [
 
 export default function Footer() {
   return (
-    <footer className="relative overflow-hidden bg-[#3b3c3f] text-[#9a9a9a]">
+    <footer className="relative overflow-hidden bg-[#282b2e] text-center text-[#9a9a9a]">
       <Image src="/images/footer-bg.jpg" alt="" fill sizes="100vw" className="object-cover opacity-10" />
 
       <div className="relative mx-auto max-w-[1200px] px-6 pb-8 pt-16">
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1fr_1.3fr]">
           {/* Brand */}
           <div>
-            <div className={`${fHead} text-[30px] font-bold`} style={{ color: GOLD }}>
-              restaura
-            </div>
-            <ul className="mt-5 space-y-3 text-[9px] leading-[1.7]">
-              <li className="flex gap-2">
+            <Image src="/images/logo-footer.png" alt="Restaura" width={170} height={90} className="mb-4 h-auto w-[150px]" />
+            <ul className="mt-5 space-y-3 text-[14px] leading-[1.7]">
+              <li className="flex justify-center gap-2">
                 <MapPin size={10} className="mt-0.5 shrink-0" />
-                32 Francis Street, Darlinghurst NSW 2010, United States
+                51 Francis Street, Darlinghurst NSW 2010, United States
               </li>
-              <li className="flex gap-2">
+              <li className="flex justify-center gap-2">
                 <Phone size={10} className="mt-0.5 shrink-0" />
                 +61 (0)2 9 541 368
               </li>
-              <li className="flex gap-2">
+              <li className="flex justify-center gap-2">
                 <Mail size={10} className="mt-0.5 shrink-0" />
                 office@educationalpha.com
               </li>
@@ -51,8 +49,8 @@ export default function Footer() {
 
           {/* Opening time */}
           <div>
-            <h6 className="text-[9px] font-bold uppercase tracking-[0.12em] text-white">Opening Time</h6>
-            <ul className="mt-5 space-y-3 text-[9px] leading-[1.6]">
+            <h6 className="text-[18px] font-bold uppercase tracking-[0.12em] text-white">Opening Time</h6>
+            <ul className="mt-5 space-y-3 text-[14px] leading-[1.6]">
               {hours.map(([d, t], i) => (
                 <li key={i}>
                   {d}
@@ -65,8 +63,8 @@ export default function Footer() {
 
           {/* The menu */}
           <div>
-            <h6 className="text-[9px] font-bold uppercase tracking-[0.12em] text-white">The Menu</h6>
-            <ul className="mt-5 space-y-2 text-[9px]">
+            <h6 className="text-[18px] font-bold uppercase tracking-[0.12em] text-white">The Menu</h6>
+            <ul className="mt-5 space-y-2 text-[14px]">
               {menu.map((m) => (
                 <li key={m}>
                   <a href="#" className="transition hover:text-[#c9993a]">
@@ -79,15 +77,15 @@ export default function Footer() {
 
           {/* Newsletter */}
           <div>
-            <h6 className="text-[9px] font-bold uppercase tracking-[0.12em] text-white">Newsletter</h6>
-            <p className="mt-5 text-[9px] leading-[1.7]">Don&apos;t miss any updates all the astonishing offers we bring for you</p>
+            <h6 className="text-[18px] font-bold uppercase tracking-[0.12em] text-white">Newsletter</h6>
+            <p className="mt-5 text-[14px] leading-[1.7]">Don&apos;t miss any updates all the astonishing offers we bring for you.</p>
             <input
               type="email"
               placeholder="Ex: thomsun@gmail.com"
-              className="mt-4 h-[34px] w-full max-w-[250px] bg-white px-3 text-[9px] text-[#555] outline-none placeholder:text-[#b5b5b5]"
+              className="mt-4 h-[44px] w-full max-w-[300px] bg-white px-3 text-[14px] text-[#555] outline-none placeholder:text-[#b5b5b5]"
             />
             <button
-              className="mt-3 block h-[32px] w-[110px] border text-[9px] font-bold uppercase tracking-[0.12em] transition hover:bg-[#c9993a] hover:text-white"
+              className="mt-3 block h-[48px] w-[150px] border text-[14px] font-bold uppercase tracking-[0.12em] transition hover:bg-[#c9993a] hover:text-white"
               style={{ borderColor: GOLD, color: GOLD }}
             >
               Subscribe
@@ -95,7 +93,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col items-center justify-between gap-4 text-[8px] sm:flex-row">
+        <div className="mt-14 flex flex-col items-center justify-between gap-4 text-[12px] sm:flex-row">
           <p>
             © 2017 Restaura Is powered by <span style={{ color: GOLD }}>Themearth</span>. The property of their owners
           </p>

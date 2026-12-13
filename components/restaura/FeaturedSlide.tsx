@@ -8,21 +8,21 @@ import { fHead, GOLD } from "../../fonts";
 const slides = [
   {
     title: "Italian Burger",
-    offer: "BUY 1 GET 1 OFFER",
-    image: "/images/slide-1.jpg",
-    points: ["Offer for 2 days", "Only Buy One Get One Offer", "Buy One Get One Offer Ends 2 days"],
+    offer: "Buy 1 Get 1 Offer",
+    image: "/images/offer-slide1.jpg",
+    points: ["Offer for 2 days", "Only Buy One Get One Offer", "Buy One Get One Offer Only 2 days"],
   },
   {
-    title: "Spicy Soup",
-    offer: "BUY 1 GET 1 OFFER",
-    image: "/images/menu-soup.jpg",
-    points: ["Offer for 3 days", "Only Buy One Get One Offer", "Buy One Get One Offer Ends 3 days"],
+    title: "Pizza Zone",
+    offer: "Mega 50% Offer",
+    image: "/images/offer-slide2.jpg",
+    points: ["Only Buy One Get On Offer", "Buy One Get On Offer Only 2 days", "Buy One Get On Offer"],
   },
   {
-    title: "Grilled Kabab",
-    offer: "BUY 1 GET 1 OFFER",
-    image: "/images/menu-kabab.jpg",
-    points: ["Offer for 5 days", "Only Buy One Get One Offer", "Buy One Get One Offer Ends 5 days"],
+    title: "Subway Zone",
+    offer: "50% Offer on",
+    image: "/images/offer-slide3.jpg",
+    points: ["Buy One Get On Offer", "Only Buy One Get On Offer", "Buy One Get On Offer Only 2 days"],
   },
 ];
 

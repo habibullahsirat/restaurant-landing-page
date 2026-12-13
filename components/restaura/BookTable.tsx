@@ -6,7 +6,7 @@ import SectionHeading from "./SectionHeading";
 import { GOLD } from "../../fonts";
 
 const field =
-  "h-[48px] w-full border border-[#e3e3e3] bg-white px-4 text-[10px] text-[#555] outline-none transition placeholder:text-[#b5b5b5] focus:border-[#c9993a]";
+  "h-[56px] w-full border border-[#e3e3e3] bg-white px-4 text-[14px] text-[#555] outline-none transition placeholder:text-[#b5b5b5] focus:border-[#c9993a]";
 
 type Form = { name: string; email: string; phone: string; guests: string; date: string; time: string };
 
@@ -22,11 +22,18 @@ export default function BookTable() {
   };
 
   return (
-    <section id="book" className="relative overflow-hidden bg-white py-16 lg:py-[110px]">
-      <div className="relative mx-auto max-w-[850px] px-6">
+    <section
+      id="book"
+      className="relative overflow-hidden bg-white bg-[right_top] bg-no-repeat py-16 lg:py-[110px]"
+      style={{ backgroundImage: "url('/images/reservation-top.png')" }}
+    >
+      <div
+        className="relative mx-auto max-w-[1200px] bg-[left_bottom] bg-no-repeat px-6 py-6"
+        style={{ backgroundImage: "url('/images/reservation-bottom.png')" }}
+      >
         <SectionHeading title="Book A Table" subtitle="Some Trendy And Popular Courses Offerd" />
 
-        <p className="mt-12 text-center text-[9px] uppercase tracking-[0.05em] text-[#555]">
+        <p className="mt-12 text-center text-[14px] uppercase tracking-[0.05em] text-[#555]">
           Monday - Friday: <b>08AM - 12PM</b> &nbsp;&nbsp; Saturday - Sunday: <b>10AM - 11PM</b>
         </p>
 
@@ -37,11 +44,12 @@ export default function BookTable() {
             <input className={field} name="phone" placeholder="Telephone Number" value={form.phone} onChange={onChange} />
             <select className={field} name="guests" value={form.guests} onChange={onChange}>
               <option value="">Number of Guests</option>
-              {[1, 2, 3, 4, 5, 6, 7, 8].map((n) => (
+              {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => (
                 <option key={n} value={n}>
                   {n}
                 </option>
               ))}
+              <option value="more">More than 10</option>
             </select>
             <div className="flex">
               <input className={field} name="date" placeholder="Date (format: mm-dd-yyyy)" value={form.date} onChange={onChange} />
@@ -51,7 +59,7 @@ export default function BookTable() {
             </div>
             <select className={field} name="time" value={form.time} onChange={onChange}>
               <option value="">Time</option>
-              {["10:00 AM", "12:00 PM", "02:00 PM", "06:00 PM", "08:00 PM"].map((t) => (
+              {["Breakfast", "Lunch", "Dinner"].map((t) => (
                 <option key={t}>{t}</option>
               ))}
             </select>
@@ -60,7 +68,7 @@ export default function BookTable() {
           <div className="mt-10 flex justify-center">
             <button
               type="submit"
-              className="h-[50px] w-[200px] border text-[10px] font-bold uppercase tracking-[0.15em] transition hover:bg-[#c9993a] hover:text-white"
+              className="h-[56px] w-[200px] border text-[14px] font-bold uppercase tracking-[0.15em] transition hover:bg-[#c9993a] hover:text-white"
               style={{ borderColor: GOLD, color: GOLD }}
             >
               Submit

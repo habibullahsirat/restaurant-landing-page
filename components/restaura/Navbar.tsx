@@ -1,50 +1,114 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Search, ShoppingCart, UtensilsCrossed } from "lucide-react";
+import Image from "next/image";
+import { Search, ChevronDown, Menu as MenuIcon, X } from "lucide-react";
 import { fHead } from "../../fonts";
 
-const links = ["Home", "Menu", "Special", "Blog", "Pages", "Contact"];
+const links = ["Home", "Pages", "About", "Menu", "Speacial", "News"];
+const homePages = ["Home (Default)", "Home Two", "Home Three", "Home Four", "Home Five", "Home Six"];
+const pages = ["About", "Services", "Food Menu", "Reservation", "Our Chefs", "News", "Special Items", "Contact"];
 
 export default function Navbar() {
+  const [scrolled, setScrolled] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  useEffect(() => {
+    const update = () => setScrolled(window.scrollY > 40);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
+
   return (
-    <header className="absolute left-0 top-0 z-30 w-full">
-      <div className="relative mx-auto max-w-[1920px]">
-        {/* Logo box */}
+    <header
+      className={`fixed inset-x-0 top-0 z-50 h-20 transition-colors duration-300 ${
+        scrolled ? "bg-[#25282a]" : "bg-[#f1f1f1]"
+      }`}
+    >
+      <div className="relative mx-auto h-full max-w-[1132px] px-4 xl:px-0">
         <Link
           href="/"
-          className="absolute left-4 top-0 flex h-[110px] w-[104px] flex-col items-center justify-center bg-white shadow-sm sm:left-10 lg:left-[20%] lg:h-[200px] lg:w-[206px]"
+          aria-label="Restaura home"
+          className={`absolute left-4 top-0 z-10 flex items-center justify-center bg-white transition-all duration-300 xl:left-0 ${
+            scrolled ? "h-20 w-[130px]" : "h-[136px] w-[226px]"
+          }`}
         >
-          <div className="flex h-[52px] w-[52px] items-center justify-center rounded-full border-2 border-[#c9993a] text-[#c9993a] lg:h-[100px] lg:w-[100px]">
-            <UtensilsCrossed size={34} strokeWidth={1.5} className="lg:hidden" />
-            <UtensilsCrossed size={58} strokeWidth={1.5} className="hidden lg:block" />
-          </div>
-          <span className={`${fHead} mt-1 text-[16px] font-bold text-[#222] lg:text-[28px]`}>
-            resta<span className="text-[#c9993a]">u</span>ra
-          </span>
+          <Image
+            src="/images/logo-squre2.png"
+            alt="Restaura"
+            width={226}
+            height={238}
+            priority
+            className={`absolute top-0 h-auto transition-all duration-300 ${scrolled ? "w-[100px] p-2" : "w-[226px] px-12 pt-3"}`}
+          />
         </Link>
 
-        {/* Links */}
-        <nav className="absolute right-4 top-6 flex items-center gap-4 sm:right-10 sm:gap-6 lg:right-[10px] lg:top-[28px] lg:gap-8">
-          <div className="hidden items-center gap-5 md:flex lg:gap-8">
-            {links.map((l) => (
-              <Link
-                key={l}
-                href="#"
-                className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#d9d9d9] transition hover:text-[#c9993a]"
-              >
-                {l}
-              </Link>
+        <nav className="flex h-full items-center justify-end gap-3 sm:gap-5 lg:gap-[22px] xl:gap-[25px]">
+          <div className="hidden items-center gap-5 md:flex lg:gap-[25px]">
+            {links.map((label, index) => (
+              <div key={label} className="group relative">
+                <Link
+                  href={label === "Home" ? "/" : label === "About" ? "#about" : label === "Menu" ? "#menu" : label === "News" ? "#news" : "#"}
+                  className={`flex items-center gap-1 whitespace-nowrap ${fHead} text-[14px] font-bold uppercase leading-none transition-colors lg:text-[16px] ${
+                    scrolled ? "text-[#ddd] hover:text-white" : "text-[#363638] hover:text-[#a66b0d]"
+                  }`}
+                >
+                  {label}
+                  {(index === 0 || index === 1) && <ChevronDown size={11} fill="currentColor" strokeWidth={2} />}
+                </Link>
+                {(index === 0 || index === 1) && (
+                  <div className="invisible absolute left-0 top-full z-20 mt-6 min-w-[210px] translate-y-2 bg-white py-2 opacity-0 shadow-xl transition-all group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
+                    {(index === 0 ? homePages : pages).map((item) => (
+                      <Link key={item} href={item === "Reservation" ? "#book" : item === "Menu Items" ? "#menu" : "#"} className="block px-5 py-2 text-[13px] text-[#363638] hover:bg-[#f1f1f1] hover:text-[#b98d36]">
+                        {item}
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </div>
             ))}
           </div>
-          <div className="flex items-center gap-3 text-[#222] lg:mr-6">
-            <Search size={18} strokeWidth={2.5} />
-            <span className="relative">
-              <ShoppingCart size={18} className="text-[#c9993a]" />
-              <span className="absolute -right-2 -top-2 flex h-3.5 w-3.5 items-center justify-center rounded-full bg-[#c9993a] text-[8px] text-white">
-                0
-              </span>
+
+          <Link
+            href="#book"
+            className={`hidden h-[44px] items-center justify-center border px-6 ${fHead} text-[14px] font-bold uppercase tracking-[0.04em] transition-colors sm:flex lg:w-[178px] ${
+              scrolled
+                ? "border-[#bd8b2d] text-[#ddd] hover:bg-[#bd8b2d] hover:text-white"
+                : "border-[#bd8b2d] text-[#555] hover:bg-[#bd8b2d] hover:text-white"
+            }`}
+          >
+            Reservation
+          </Link>
+
+          <button aria-label="Search" onClick={() => setSearchOpen((open) => !open)} className={scrolled ? "text-white" : "text-[#20272d]"}>
+            <Search size={25} strokeWidth={3} />
+          </button>
+          {searchOpen && (
+            <form action="#" className="absolute right-12 top-[68px] z-20 flex w-[min(340px,calc(100vw-2rem))] bg-white p-2 shadow-xl">
+              <input name="q" autoFocus placeholder="Search for snippets and hit enter" className="min-w-0 flex-1 px-3 py-2 text-sm text-[#282b2e] outline-none" />
+              <button aria-label="Close search" type="button" onClick={() => setSearchOpen(false)} className="px-2 text-[#282b2e]"><X size={18} /></button>
+            </form>
+          )}
+          <button aria-label="Shopping cart" className="relative mr-1">
+            <Image src="/images/cart-icon.png" alt="" width={31} height={31} />
+            <span className="absolute -right-[12px] -top-[10px] flex h-6 w-6 items-center justify-center rounded-full bg-[#dedede] text-[10px] font-bold text-[#555]">
+              2
             </span>
-          </div>
+          </button>
         </nav>
+        <button aria-label="Toggle menu" onClick={() => setMobileOpen((open) => !open)} className={`absolute left-[145px] top-1/2 -translate-y-1/2 text-[#282b2e] md:hidden ${scrolled ? "text-white" : ""}`}>
+          {mobileOpen ? <X size={22} /> : <MenuIcon size={22} />}
+        </button>
+        {mobileOpen && (
+          <div className="absolute left-0 right-0 top-20 z-20 bg-white px-6 py-3 shadow-lg md:hidden">
+            {["Home", "About", "Menu", "Speacial", "News", "Reservation"].map((item) => (
+              <Link key={item} href={item === "Home" ? "/" : item === "About" ? "#about" : item === "Menu" ? "#menu" : item === "News" ? "#news" : "#book"} onClick={() => setMobileOpen(false)} className="block border-b border-[#eee] py-3 text-sm font-bold uppercase text-[#282b2e]">{item}</Link>
+            ))}
+          </div>
+        )}
       </div>
     </header>
   );
