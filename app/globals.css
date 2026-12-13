@@ -24,6 +24,30 @@ body {
   overflow-x: clip;
 }
 
+.restaura-menu-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: min(165.3px, 14.5vw);
+  grid-auto-flow: row dense;
+  width: 100%;
+  max-width: 1140px;
+  margin-inline: auto;
+}
+
+@media (max-width: 991px) {
+  .restaura-menu-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 21.75vw;
+  }
+}
+
+@media (max-width: 767px) {
+  .restaura-menu-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: 43.5vw;
+  }
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);

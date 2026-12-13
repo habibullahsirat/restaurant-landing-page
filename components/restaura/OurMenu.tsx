@@ -3,77 +3,84 @@
 import { useState } from "react";
 import Image from "next/image";
 import SectionHeading from "./SectionHeading";
-import { fSans, GOLD } from "../../fonts";
+import { fSans, fHead } from "../../fonts";
 
 const tabs = ["Speacial", "Breakfast", "Lunch", "Dinner", "Drinks"];
+const gold = "#b98d36";
 
 type Tile = { name: string; type: string; image: string; categories: number[]; area: string; tall?: boolean };
 
 const tiles: Tile[] = [
   { name: "Pizza", type: "Italian Food", image: "/images/menu/menu1.jpg", categories: [1], area: "min-[992px]:col-start-1 min-[992px]:row-start-1" },
   { name: "Soup", type: "Indian Food", image: "/images/menu/menu2.jpg", categories: [2], area: "min-[992px]:col-start-2 min-[992px]:row-start-1" },
-  { name: "Kabab", type: "American Food", image: "/images/menu/menu3.jpg", categories: [4, 1], area: "min-[992px]:col-start-3 min-[992px]:row-start-1 min-[992px]:row-span-2", tall: true },
-  { name: "Stack", type: "American Food", image: "/images/menu/menu4.jpg", categories: [3], area: "min-[992px]:col-start-1 min-[992px]:row-start-2 min-[992px]:row-span-2", tall: true },
+  { name: "Kabab", type: "American Food", image: "/images/menu/menu3.jpg", categories: [4, 1], area: "min-[992px]:col-start-3 min-[992px]:row-start-1", tall: true },
+  { name: "Stack", type: "American Food", image: "/images/menu/menu4.jpg", categories: [3], area: "min-[992px]:col-start-1 min-[992px]:row-start-2", tall: true },
   { name: "Burger", type: "American Food", image: "/images/menu/menu5.jpg", categories: [2, 1], area: "min-[992px]:col-start-2 min-[992px]:row-start-2" },
-  { name: "Subway", type: "American Food", image: "/images/menu/menu6.jpg", categories: [4], area: "min-[992px]:col-start-2 min-[992px]:row-start-3" },
-  { name: "Pizza", type: "American Food", image: "/images/menu/menu7.jpg", categories: [4, 3], area: "min-[992px]:col-start-3 min-[992px]:row-start-3" },
+  { name: "Subway", type: "American Food", image: "/images/menu/menu6.jpg", categories: [4], area: "min-[992px]:col-start-3 min-[992px]:row-start-3" },
+  { name: "Pizza", type: "American Food", image: "/images/menu/menu7.jpg", categories: [4, 3], area: "min-[992px]:col-start-1 min-[992px]:row-start-4" },
 ];
 
 export default function OurMenu() {
   const [active, setActive] = useState(0);
 
   return (
-    <section id="menu" className="bg-cover bg-center px-4 pb-4 pt-16 md:px-[30px] md:pb-[30px] lg:pt-[110px]" style={{ backgroundImage: "linear-gradient(#282b2ecc,#282b2ecc),url('/images/banner.jpg')" }}>
-      <SectionHeading title="Offerd Menu" subtitle="Some Trendy And Popular Courses Offerd" light />
+    <section
+      id="menu"
+      className="bg-cover bg-center py-16 min-[992px]:py-[110px]"
+      style={{
+        backgroundImage: "linear-gradient(rgba(40,43,46,.8),rgba(40,43,46,.8)),url('/images/banner.jpg')",
+        backgroundAttachment: "fixed",
+      }}
+    >
+      <div className="mx-auto max-w-[1170px] px-[15px]">
+        <SectionHeading title="Offerd Menu" subtitle="Some Trendy And Popular Courses Offerd" light />
 
-      {/* Tabs */}
-      <div className="mt-12 flex justify-center overflow-x-auto">
-        <div className="flex border border-white/10">
-          {tabs.map((t, i) => (
-            <button
-              key={t}
-              onClick={() => setActive(i)}
-              className={`relative flex h-[50px] w-[100px] flex-col items-center justify-center transition sm:w-[110px] lg:w-[130px] ${
-                i === active ? "bg-[#37383a]" : "bg-[#5b5c5e] hover:bg-[#525355]"
-              }`}
-            >
-              <span
-                className="text-[13px] font-bold lg:text-[16px]"
-                style={{ color: i === active ? GOLD : "#fff" }}
-              >
-                {t}
-              </span>
-              <span className="text-[9px] text-[#a0a0a0] lg:text-[11px]">Fresh &amp; Delicious</span>
-              {i === active && (
-                <span className="absolute -bottom-[5px] left-1/2 h-2.5 w-2.5 -translate-x-1/2 rotate-45 bg-[#37383a]" />
-              )}
-            </button>
-          ))}
+        <div className="mt-9 min-[992px]:mt-[42px]">
+          <ul className="flex flex-wrap justify-center">
+            {tabs.map((tab, index) => (
+              <li key={tab}>
+                <button
+                  type="button"
+                  onClick={() => setActive(index)}
+                  aria-pressed={active === index}
+                  className={`relative inline-block border px-4 py-[5px] text-left transition-colors ${fHead} text-[16px] font-bold leading-[1.5] text-white md:max-[991px]:text-[17px] min-[992px]:text-[20px] ${
+                    active === index
+                      ? "border-[#b98d36] bg-[rgba(40,43,46,.7)] px-7 text-[#b98d36]"
+                      : "border-transparent bg-white/10 hover:text-[#b98d36]"
+                  }`}
+                >
+                  {tab}
+                  <span className={`block text-[11px] font-normal leading-[1.5] text-white/50 min-[992px]:text-[14px] ${active === index ? "text-white opacity-100" : ""}`}>
+                    Fresh &amp; Delicious
+                  </span>
+                  {active === index && <span aria-hidden="true" className="absolute -bottom-[11px] left-1/2 hidden -translate-x-1/2 border-x-[15px] border-t-[15px] border-x-transparent border-t-[#b98d36] min-[768px]:block" />}
+                </button>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
 
-      {/* Grid */}
-      <div className="mx-auto mt-6 grid max-w-[1140px] grid-cols-1 min-[768px]:grid-cols-2 min-[992px]:grid-cols-3 min-[992px]:grid-rows-[repeat(3,auto)]">
-        {tiles.filter((t) => active === 0 || t.categories.includes(active)).map((t, i) => (
+      <div className="restaura-menu-grid mt-6">
+        {tiles.filter((tile) => active === 0 || tile.categories.includes(active)).map((tile) => (
           <a
-            key={`${t.name}-${i}`}
-            href="#"
-            className={`group relative block overflow-hidden ${t.tall ? "aspect-[1000/870]" : "aspect-[1000/435]"} ${active === 0 ? t.area : ""}`}
+            key={tile.image}
+            href="#menu"
+            className={`group relative block overflow-hidden ${tile.tall ? "row-span-2" : ""} ${active === 0 ? tile.area : ""}`}
           >
             <Image
-              src={t.image}
-              alt={t.name}
+              src={tile.image}
+              alt={tile.name}
               fill
-              sizes="(min-width:1024px) 33vw, 100vw"
-              className="object-cover transition duration-500 group-hover:scale-105"
+              sizes="(min-width:1140px) 380px, (min-width:992px) 33.33vw, (min-width:768px) 50vw, 100vw"
+              className="object-cover transition-transform duration-700 group-hover:scale-150"
             />
-            <div className="absolute inset-0 bg-black/40" />
-            <div className="absolute bottom-3 left-5">
-              <h3 className={`${fSans} text-[22px] font-light tracking-wide text-white md:text-[26px] min-[992px]:text-[42px]`}>{t.name}</h3>
-              <p className="mt-0.5 text-[13px] min-[992px]:text-[16px]" style={{ color: GOLD }}>
-                {t.type}
-              </p>
-            </div>
+            <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-b from-transparent to-[#1c1a1d]" />
+            <span aria-hidden="true" className="absolute inset-0 bg-[#b98d36]/65 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+            <span className="absolute bottom-5 left-5 transition-all duration-500 group-hover:bottom-[15%] group-hover:left-[8%] min-[992px]:bottom-[26px] min-[992px]:left-[26px]">
+              <span className={`${fSans} block text-[34px] font-light uppercase leading-[1.5] text-white md:text-[36px] min-[992px]:text-[42px]`}>{tile.name}</span>
+              <span className={`${fHead} block text-[13px] leading-6 text-[#b98d36] min-[992px]:text-[16px]`}>{tile.type}</span>
+            </span>
           </a>
         ))}
       </div>
